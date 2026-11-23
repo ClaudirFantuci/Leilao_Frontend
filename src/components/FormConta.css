@@ -1,0 +1,6 @@
+.conta { display: grid; gap: 1rem; width: min(92vw, 25rem); padding: 2rem; background: white; border-radius: 15px; box-shadow: 0 6px 24px #0002; }
+.conta label { display: grid; gap: .35rem; }
+.conta input, .conta button { padding: .75rem; border: 1px solid #9ba5a2; border-radius: 8px; font: inherit; }
+.conta button { background: #17633d; color: white; cursor: pointer; }
+.conta button:disabled { opacity: .6; }
+.conta a { color: #125c83; }

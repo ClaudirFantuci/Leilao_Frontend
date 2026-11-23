@@ -1,15 +1,10 @@
-import BaseService from "./BaseService";
+import BaseService from './BaseService';
 
-class AutenticacaoService extends BaseService{
-    constructor(){
-        super("/autenticacao");
-    }
+class AutenticacaoService extends BaseService {
+    constructor() { super('/autenticacao'); }
 
-    async login(dados){
-        console.log("http://localhost:8080");
-        const resposta = await this.api.post(`${this.endPoint}/login`, dados);
-        return resposta;
-    }
+    enviar(acao, dados) { return this.api.post(this.endPoint + '/' + acao, dados); }
+    sessao() { return this.api.get(this.endPoint + '/sessao'); }
 }
 
-export default AutenticacaoService;
+export default new AutenticacaoService();

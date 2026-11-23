@@ -1,30 +1,14 @@
-import api from "../config/axiosConfig"
+import api from '../config/axiosConfig';
 
-class BaseService{
-    constructor(endPoint){
+export default class BaseService {
+    constructor(endPoint) {
         this.endPoint = endPoint;
         this.api = api;
     }
 
-    async inserir(dados){
-        const resposta = await this.api.post(this.endPoint,dados);
-        return resposta;
-    }
-
-    async alterar(dados){
-        const resposta = await this.api.put(this.endPoint, dados);
-        return resposta;
-    }
-
-    async excluir(dados){
-        const resposta = await this.api.delete(`${this.endPoint}/${id}`)
-        return resposta;
-    }
-
-    async buscar(dados){
-        const resposta = await this.api.get(this.endPoint, dados);
-        return resposta;
-    }
+    inserir(dados) { return this.api.post(this.endPoint, dados); }
+    alterar(dados) { return this.api.put(this.endPoint + '/' + dados.id, dados); }
+    excluir(id) { return this.api.delete(this.endPoint + '/' + id); }
+    buscar() { return this.api.get(this.endPoint); }
+    buscarPorId(id) { return this.api.get(this.endPoint + '/' + id); }
 }
-
-export default BaseService;
