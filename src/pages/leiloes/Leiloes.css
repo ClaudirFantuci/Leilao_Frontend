@@ -1,0 +1,11 @@
+.painel { background: white; width: min(94vw, 900px); padding: clamp(1rem, 4vw, 3rem); margin: 2rem auto; border-radius: 14px; color: #18271f; }
+.painel nav, .painel .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.painel nav strong { margin-right: auto; }
+.painel h1, .painel h2, .painel p { margin: 1rem 0; text-align: left; }
+.painel a { color: #126443; }
+.painel input, .painel select, .painel textarea, .painel button { font: inherit; padding: .55rem .8rem; border: 1px solid #a5b4ac; border-radius: 6px; }
+.painel button { cursor: pointer; background: #eef5f0; margin: .2rem; }
+.painel ul { list-style: none; }
+.painel li { padding: .8rem 0; border-bottom: 1px solid #d7dfda; }
+.painel .form-lote, .form-lote label { display: grid; gap: .5rem; }
+.painel .form-lote { max-width: 35rem; gap: 1rem; }

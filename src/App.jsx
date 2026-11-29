@@ -1,9 +1,10 @@
 import './App.css';
-import { BrowserRouter, Routes, Route, Navigate, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/login/Login';
 import Register from './pages/Register/Register';
 import Recover from './pages/recover/Recover';
 import Reset from './pages/reset/Reset';
+import Leiloes from './pages/leiloes/Leiloes';
 import FormConta from './components/FormConta';
 import RotaPrivadaLayout from './components/layout/RotaPrivadaLayout';
 
@@ -15,7 +16,8 @@ export default function App() {
         <Route path="/recover" element={<Recover />} />
         <Route path="/reset" element={<Reset />} />
         <Route element={<RotaPrivadaLayout />}>
-            <Route path="/leiloes" element={<Link to="/senha">Alterar senha</Link>} />
+            <Route path="/leiloes" element={<Leiloes key="carros" />} />
+            <Route path="/categorias" element={<Leiloes key="categorias" categoria />} />
             <Route path="/senha" element={<FormConta acao="senha" />} />
         </Route>
     </Routes></BrowserRouter></div>;
