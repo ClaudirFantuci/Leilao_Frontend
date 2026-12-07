@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import BaseService from '../../services/BaseService';
 import FormLote from './FormLote';
 import './Leiloes.css';
@@ -13,6 +13,7 @@ const mensagemErro = erro => erro.response?.data?.detalhes?.join(' • ') || err
 
 export default function Leiloes({ categoria = false }) {
     const navigate = useNavigate();
+    const usuarioId = useOutletContext();
     const servico = categoria ? categorias : leiloes;
     const [lista, setLista] = useState([]);
     const [opcoes, setOpcoes] = useState([]);
@@ -97,7 +98,7 @@ export default function Leiloes({ categoria = false }) {
                 <p>Lance inicial {moeda(detalhe.lanceMinimo)} · Incremento {moeda(detalhe.valorIncremento)}</p>
                 <h2>Lances</h2>
                 {ofertas.length ? <ul>{ofertas.map(l => <li key={l.id}>{moeda(l.valorLance)} · {data(l.dataHora)}</li>)}</ul> : <p>Nenhum lance registrado.</p>}
-                {detalhe.status === 'ABERTO' && new Date(detalhe.dataHoraInicio) <= new Date() && new Date() < new Date(detalhe.dataHoraFim) &&
+                {detalhe.publicador?.id !== usuarioId && detalhe.status === 'ABERTO' && new Date(detalhe.dataHoraInicio) <= new Date() && new Date() < new Date(detalhe.dataHoraFim) &&
                     <form onSubmit={ofertar}><label>Seu lance (R$) <input name="valor" type="number" min={minimo.toFixed(2)} step=".01" required placeholder={minimo.toFixed(2)} /></label> <button disabled={ocupado}>Dar lance</button></form>}
             </>}
             {categoria && <p>Criada por {detalhe.criador?.nome || '—'}</p>}
@@ -110,7 +111,10 @@ export default function Leiloes({ categoria = false }) {
             {carregando ? <p>Carregando…</p> : filtrados.length ? <ul>{filtrados.slice(0, limite).map(item => <li key={item.id}>
                 <strong>{item.nome || item.titulo}</strong> {!categoria && <span>{item.status} · {moeda(item.lanceMinimo)}</span>}
                 <div><button disabled={ocupado} onClick={() => executar(() => abrirDetalhe(item.id))}>Detalhes</button>
-                    <button disabled={ocupado} onClick={() => setForm(item)}>Editar</button><button disabled={ocupado} onClick={() => remover(item)}>Excluir</button></div>
+                    {(item.criador || item.publicador)?.id === usuarioId && <>
+                        <button disabled={ocupado} onClick={() => setForm(item)}>Editar</button>
+                        <button disabled={ocupado} onClick={() => remover(item)}>Excluir</button>
+                    </>}</div>
             </li>)}</ul> : <p>Nenhum registro encontrado.</p>}
             {limite < filtrados.length && <button onClick={() => setLimite(limite + 8)}>Carregar mais</button>}
         </>}
