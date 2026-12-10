@@ -1,51 +1,23 @@
-# Sistema de leilão - Frontend - Em desenvolvimento
+# Leilão de carros · Frontend
 
-Este repositório contém o desenvolvimento do frontend de uma tela de login.  
-O projeto está sendo desenvolvido utilizando **React** e futuramente será integrado com um backend em **Java** utilizando **Spring Boot**.
+Aplicação React com Vite, React Router e Axios. Inclui cadastro, login, recuperação e alteração de senha, gestão de categorias e anúncios de veículos e envio de lances.
 
-## Tecnologias utilizadas
+## Executar
 
-- React + vite
+Com a API em execução na porta 8080, rode na raiz deste repositório:
 
-## 🚀 Passo a passo para rodar o projeto
-
-### 1. Clone o repositório
-
-```bash
-git clone https://github.com/ClaudirFantuci/Leilao_Frontend.git
-cd Leilao_Frontend
-````
-
-### 2. Instale as dependências
-
-Certifique-se de que você tem o **Node.js** instalado (recomendado: versão 16 ou superior), então execute:
-
-```bash
-npm install
-```
-
-### 3. Inicie o servidor de desenvolvimento
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-### 4. Acesse o projeto no navegador
+Abra `http://localhost:5173`. Para outro endereço de API, defina `VITE_API_URL` em `.env.local` e reinicie o Vite.
 
-Abra seu navegador e acesse:
+## Usar
 
-```
-http://localhost:5173
-```
+1. Crie uma conta e entre.
+2. Em **Categorias**, cadastre um tipo de carro, como sedã ou picape.
+3. Em **Carros**, use **Anunciar carro**. Informe as características do veículo, o período e os valores.
+4. Entre com outra conta, abra os detalhes do carro e registre um lance durante o período do leilão.
 
-ℹ️ A porta padrão do Vite é a `5173`, mas pode variar caso essa porta esteja ocupada.
-
-
-
-## Objetivo
-Este projeto tem como objetivo principal me familiarizar com o uso do **React** e com o processo de **integração entre frontend e backend**.
-
-## Status do projeto
-
-🚧 Em desenvolvimento
-
+As duas listagens permitem buscar, carregar mais registros e consultar detalhes. O responsável pelo registro pode editar e excluir conforme as regras da API.
