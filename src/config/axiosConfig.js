@@ -15,7 +15,7 @@ api.interceptors.request.use(config => {
 api.interceptors.response.use(response => response, error => {
     if (error.response?.status === 401 && obterToken()) {
         limparSessao();
-        window.location.replace('/login');
+        if (!error.config?.ignorarSessaoExpirada) window.location.replace('/login');
     }
     return Promise.reject(error);
 });

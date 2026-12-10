@@ -21,3 +21,16 @@ Abra `http://localhost:5173`. Para outro endereço de API, defina `VITE_API_URL`
 4. Entre com outra conta, abra os detalhes do carro e registre um lance durante o período do leilão.
 
 As duas listagens permitem buscar, carregar mais registros e consultar detalhes. O responsável pelo registro pode editar e excluir conforme as regras da API.
+
+## Páginas e demonstração
+
+- `/`: vitrine pública, busca, categoria, ordenação e paginação; abas de leilões em andamento e encerrados.
+- `/leiloes/:id`: detalhes públicos, galeria, valores, últimos lances e avaliações do vendedor.
+- `/vendedores/:id`: avaliações públicas.
+- `/painel/leiloes`: anúncios do vendedor ou todos os anúncios para ADMIN.
+- `/painel/categorias`, `/painel/pessoas`, `/painel/perfis`: administração exclusiva de ADMIN.
+- `/conta`: edição dos próprios dados, troca de senha e saída.
+
+O backend deve estar em execução. Configure `VITE_API_URL` se necessário (padrão `http://127.0.0.1:8080`). A vitrine usa um cliente HTTP sem token. O painel usa o interceptor autenticado e verifica os perfis retornados pela API. A autorização efetiva também é aplicada no servidor.
+
+Com o backend no perfil local `demo`, entre com `admin@leilao.local`, `vendedor@leilao.local` ou `comprador@leilao.local`. Senha das três contas: `Carros#2026`. Os anúncios são fictícios e podem receber fotos pela opção **Imagens** do painel.
