@@ -5,7 +5,7 @@ import { useState } from 'react';
 import './Header.css';
 
 export function Marca() {
-    return <Link className="brand" to="/leiloes" aria-label="Lance, página inicial"><span className="brand-symbol" aria-hidden="true">↗</span>lance<span className="brand-dot">.</span></Link>;
+    return <Link className="brand" to="/" aria-label="Lance, página inicial"><span className="brand-symbol" aria-hidden="true">↗</span>lance<span className="brand-dot">.</span></Link>;
 }
 
 export default function Header({ anunciar }) {
@@ -26,7 +26,7 @@ export default function Header({ anunciar }) {
         <header className="site-header"><div className="header-inner">
             <Marca />
             <nav aria-label="Navegação principal">
-                <NavLink to="/leiloes">Explorar carros</NavLink>
+                <NavLink to="/">Explorar carros</NavLink>
                 <NavLink to="/categorias">Categorias</NavLink>
             </nav>
             <div className="header-actions">

@@ -1,3 +1,4 @@
+import {Avaliacoes} from './Vendedor';
 import {useEffect,useState} from 'react';
 import {Link,useParams} from 'react-router-dom';
 import publico,{API_URL,moeda,dataHora,erroApi} from '../../services/publico';
@@ -13,5 +14,5 @@ export default function DetalhePublico() {
  const {id}=useParams();const [leilao,setLeilao]=useState(null),[erro,setErro]=useState(''),[status,setStatus]=useState(0),[tentativa,setTentativa]=useState(0);
  useEffect(()=>{const controller=new AbortController();setLeilao(null);setErro('');setStatus(0);publico.get('/leiloes/'+id,{signal:controller.signal}).then(r=>setLeilao(r.data)).catch(e=>{if(!controller.signal.aborted){setErro(erroApi(e));setStatus(e.response?.status);}});return ()=>controller.abort();},[id,tentativa]);
  useEffect(()=>{if(!leilao)return;document.title=leilao.titulo+' — Leilões';let tag=document.querySelector('meta[name="description"]');const criada=!tag;const anterior=tag?.content;if(!tag){tag=document.createElement('meta');tag.name='description';document.head.appendChild(tag);}tag.content=leilao.descricao;return ()=>{if(criada)tag.remove();else tag.content=anterior;};},[leilao]);
- return <><CabecalhoPublico/><main className="catalog-container">{status===404?<section className="catalog-empty"><h1>Leilão não encontrado</h1><p>O anúncio não está disponível.</p><Link to="/">Explorar outros carros</Link></section>:erro?<Falha mensagem={erro} repetir={()=>setTentativa(t=>t+1)}/>:!leilao?<Esqueleto quantidade={2}/>:<><LeilaoHeader leilao={leilao}/><div className="detail-grid"><div><LeilaoGallery key={leilao.id} leilao={leilao}/><LeilaoDescription leilao={leilao}/><LeilaoBids leilao={leilao}/></div><LeilaoInfo leilao={leilao}/></div></>}</main><Rodape/></>;
+ return <><CabecalhoPublico/><main className="catalog-container">{status===404?<section className="catalog-empty"><h1>Leilão não encontrado</h1><p>O anúncio não está disponível.</p><Link to="/">Explorar outros carros</Link></section>:erro?<Falha mensagem={erro} repetir={()=>setTentativa(t=>t+1)}/>:!leilao?<Esqueleto quantidade={2}/>:<><LeilaoHeader leilao={leilao}/><div className="detail-grid"><div><LeilaoGallery key={leilao.id} leilao={leilao}/><LeilaoDescription leilao={leilao}/><LeilaoBids leilao={leilao}/><Avaliacoes vendedor={leilao.publicador.id} leilao={leilao}/></div><LeilaoInfo leilao={leilao}/></div></>}</main><Rodape/></>;
 }

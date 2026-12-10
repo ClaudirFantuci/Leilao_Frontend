@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet, Link } from 'react-router-dom';
-import autenticacao from '../../services/autenticacaoService';
+import api from '../../config/axiosConfig';
 import { obterToken } from '../../services/sessao';
 
 export default function RotaPrivadaLayout() {
@@ -9,7 +9,7 @@ export default function RotaPrivadaLayout() {
     const token = obterToken();
     useEffect(() => {
         let ativo = true;
-        if (token) autenticacao.sessao().then(({ data }) => {
+        if (token) api.get('/conta').then(({ data }) => {
             if (ativo) { setUsuarioId(data); setEstado('valido'); }
         }).catch(() => { if (ativo) setEstado('erro'); });
         return () => { ativo = false; };
