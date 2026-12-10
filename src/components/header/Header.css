@@ -1,0 +1,11 @@
+.site-header { background:#fff; border-bottom:1px solid var(--line); }
+.header-inner { max-width:1296px; min-height:88px; margin:auto; padding:18px 28px; display:flex; align-items:center; gap:58px; }
+.brand-dot { margin-left:-8px; color:#86ad47; }
+.site-header nav { display:flex; gap:28px; align-self:stretch; align-items:center; }
+.site-header nav a { font-size:.88rem; text-decoration:none; font-weight:500; color:#63716d; position:relative; }
+.site-header nav a.active { color:var(--green); font-weight:700; }
+.site-header nav a.active::after { content:''; position:absolute; bottom:-31px; left:0; right:0; height:3px; background:var(--green); }
+.header-actions { margin-left:auto; display:flex; align-items:center; gap:15px; }
+.account-link { font-size:.85rem; text-decoration:none; }
+@media(max-width:900px) { .header-inner { flex-wrap:wrap; gap:20px; } .site-header nav { order:3; width:100%; } .site-header nav a.active::after { bottom:-18px; } }
+@media(max-width:540px) { .header-inner { padding:16px 20px; gap:16px; } .header-actions { gap:0; } .header-actions .btn-primary { display:none; } .brand { font-size:1.4rem; } }
