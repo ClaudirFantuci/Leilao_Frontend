@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Marca } from '../../components/header/Header';
+import { useSessao } from '../../hooks/useSessao';
 import './Catalogo.css';
 export function CabecalhoPublico() {
- return <header className="site-header"><div className="header-inner"><Marca/><nav aria-label="Navegação principal"><Link to="/">Explorar carros</Link><Link to="/painel">Meu painel</Link></nav><Link className="btn btn-primary" to="/login">Entrar</Link></div></header>;
+ const { carregando, token } = useSessao();
+ return <header className="site-header"><div className="header-inner"><Marca/><nav aria-label="Navegação principal"><Link to="/">Explorar carros</Link><Link to="/painel">Meu painel</Link></nav>{!carregando && !token && <Link className="btn btn-primary" to="/login">Entrar</Link>}</div></header>;
 }
 export function Esqueleto({quantidade=6}) {
  return <div className="catalog-grid" aria-label="Carregando leilões" role="status">{Array.from({length:quantidade},(_,i)=><div key={i} className="auction-skeleton"><div/><p/><p/></div>)}</div>;
