@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import autenticacao from '../services/autenticacaoService';
 import { salvarToken, limparSessao } from '../services/sessao';
 import { Marca } from './header/Header';
@@ -12,6 +12,7 @@ const regras = [[/.{8}/u,'8 caracteres'], [/[A-Z]/,'maiúscula'], [/[a-z]/,'min�
 
 export default function FormConta({ acao }) {
     const navigate = useNavigate();
+    const location = useLocation();
     const [senha, setSenha] = useState('');
     const [confirmacao, setConfirmacao] = useState('');
     const [visivel, setVisivel] = useState(false);
@@ -32,7 +33,7 @@ export default function FormConta({ acao }) {
             const { data } = await autenticacao.enviar(acao, dados);
             if (acao === 'login') {
                 salvarToken(data.token);
-                navigate('/leiloes', { replace:true });
+                navigate(location.state?.retorno || '/', { replace:true });
             } else if (acao === 'recuperar') setMensagem('Se o e-mail estiver cadastrado, você receberá um código válido por 15 minutos.');
             else if (confirmar) {
                 limparSessao();

@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {Link,NavLink,useOutletContext,useParams,Navigate} from 'react-router-dom';
+import {Link,NavLink,useOutletContext,useParams,useSearchParams,Navigate} from 'react-router-dom';
 import api from '../../config/axiosConfig';
 import publico,{erroApi,moeda,dataHora} from '../../services/publico';
 import {CabecalhoPublico,Paginador,Falha} from '../catalogo/Compartilhado';
@@ -11,12 +11,13 @@ const configs={leiloes:{titulo:'Meus leilões',url:'/painel/leiloes',sort:'id,de
 const texto=(name,label,required=true,maxLength=255)=>({name,label,required,maxLength});
 const opcoes=valores=>valores.map(v=>({value:v,label:v}));
 export default function Painel(){
- const usuario=useOutletContext(),{tipo='leiloes'}=useParams(),admin=usuario.perfis.includes('ADMIN'),vendedor=usuario.perfis.includes('VENDEDOR');
+ const usuario=useOutletContext(),{tipo='leiloes'}=useParams(),[searchParams,setSearchParams]=useSearchParams(),admin=usuario.perfis.includes('ADMIN'),vendedor=usuario.perfis.includes('VENDEDOR');
  const config=configs[tipo];
  const [resultado,setResultado]=useState(null),[termo,setTermo]=useState(''),[page,setPage]=useState(0),[sort,setSort]=useState(config?.sort||'id,desc'),[status,setStatus]=useState(''),[categoria,setCategoria]=useState(''),[inicio,setInicio]=useState(''),[fim,setFim]=useState(''),[categorias,setCategorias]=useState([]),[form,setForm]=useState(null),[detalhe,setDetalhe]=useState(null),[imagens,setImagens]=useState(null),[perfis,setPerfis]=useState(null),[mensagem,setMensagem]=useState(''),[erro,setErro]=useState(''),[carregando,setCarregando]=useState(true),[ocupado,setOcupado]=useState(false),[versao,setVersao]=useState(0);
  const permitido=!!config&&(admin||(tipo==='leiloes'&&vendedor));
  useEffect(()=>{setPage(0);setForm(null);setDetalhe(null);setImagens(null);setPerfis(null);setTermo('');setSort(config?.sort||'id,desc');setStatus('');setCategoria('');setInicio('');setFim('');setMensagem('');},[tipo]);
  useEffect(()=>{if(!permitido)return;const controller=new AbortController();setCarregando(true);setErro('');const timer=setTimeout(()=>api.get(config.url,{params:{page,size:10,sort,termo,status:status||undefined,categoria:categoria||undefined,inicio:inicio?inicio+'T00:00:00':undefined,fim:fim?fim+'T23:59:59':undefined},signal:controller.signal}).then(r=>setResultado(r.data)).catch(e=>{if(!controller.signal.aborted)setErro(erroApi(e));}).finally(()=>{if(!controller.signal.aborted)setCarregando(false);}),250);return ()=>{clearTimeout(timer);controller.abort();};},[config,permitido,page,sort,termo,status,categoria,inicio,fim,versao]);
+ useEffect(()=>{const id=searchParams.get('imagens');if(tipo==='leiloes'&&permitido&&id&&!imagens)api.get('/painel/leiloes/'+id).then(r=>{setImagens(r.data);setSearchParams(p=>{const n=new URLSearchParams(p);n.delete('imagens');return n;},{replace:true});}).catch(e=>setMensagem(erroApi(e)));},[tipo,permitido,searchParams,imagens,setSearchParams]);
  useEffect(()=>{if(tipo==='leiloes')publico.get('/categorias',{params:{size:100}}).then(r=>setCategorias(r.data.content)).catch(e=>setErro(erroApi(e)));},[tipo]);
  if(!config)return <Navigate to="/painel/leiloes" replace/>;
  if(!permitido)return <><CabecalhoPublico/><main className="screen-message"><h1>Área restrita</h1><p>Seu perfil não permite gerenciar estes registros.</p><Link to="/conta">Minha conta</Link><Link to="/">Explorar carros</Link></main></>;
