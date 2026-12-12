@@ -6,7 +6,7 @@ services:
     staticPublishPath: ./dist
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://leilao-api-c2d1.onrender.com
     routes:
       - type: rewrite
         source: /*

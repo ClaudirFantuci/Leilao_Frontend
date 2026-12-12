@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { obterToken, limparSessao } from '../services/sessao';
+import API_URL from './apiUrl';
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://127.0.0.1:8080',
+    baseURL: API_URL,
     timeout: 15000
 });
 

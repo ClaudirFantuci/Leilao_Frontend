@@ -1,5 +1,6 @@
 import axios from 'axios';
-export const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8080';
+import API_URL from '../config/apiUrl';
+export { API_URL };
 // A vitrine funciona mesmo com uma sessão expirada: nenhuma credencial é enviada.
 export default axios.create({ baseURL: API_URL, timeout: 15000 });
 export const moeda = valor => Number(valor || 0).toLocaleString('pt-BR', {style:'currency',currency:'BRL'});
