@@ -1,11 +1,46 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Marca } from '../../components/header/Header';
 import { useSessao } from '../../hooks/useSessao';
+import autenticacao from '../../services/autenticacaoService';
+import { limparSessao } from '../../services/sessao';
 import './Catalogo.css';
+
 export function CabecalhoPublico() {
  const { carregando, token } = useSessao();
- return <header className="site-header"><div className="header-inner"><Marca/><nav aria-label="Navegação principal"><Link to="/">Explorar carros</Link><Link to="/painel">Meu painel</Link></nav>{!carregando && !token && <Link className="btn btn-primary" to="/login">Entrar</Link>}</div></header>;
+ const { pathname } = useLocation();
+ const navigate = useNavigate();
+ const [saindo, setSaindo] = useState(false);
+
+ async function sair() {
+  setSaindo(true);
+  try {
+   await autenticacao.enviar('sair', {});
+  } catch {
+   // Mesmo sem conexão, encerra o acesso nesta aba.
+  } finally {
+   limparSessao();
+   navigate('/login', { replace: true });
+  }
+ }
+
+ return <header className="site-header">
+  <div className="header-inner">
+   <Marca/>
+   <nav aria-label="Navegação principal">
+    <Link to="/">Explorar carros</Link>
+    <Link to="/painel">Meu painel</Link>
+   </nav>
+   {!carregando && !token && <Link className="btn btn-primary" to="/login">Entrar</Link>}
+   {token && pathname !== '/conta' && <div className="header-actions">
+    <button type="button" className="btn btn-secondary" disabled={saindo} onClick={sair}>
+     {saindo ? 'Saindo…' : 'Sair'}
+    </button>
+   </div>}
+  </div>
+ </header>;
 }
+
 export function Esqueleto({quantidade=6}) {
  return <div className="catalog-grid" aria-label="Carregando leilões" role="status">{Array.from({length:quantidade},(_,i)=><div key={i} className="auction-skeleton"><div/><p/><p/></div>)}</div>;
 }
