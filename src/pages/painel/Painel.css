@@ -246,3 +246,18 @@
     padding: 10px 4px;
   }
 }
+
+.gestao-leilao > h2 {
+  margin: 20px 0;
+}
+@media (max-width: 480px) {
+  .gestao-leilao .pagination {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .gestao-leilao .pagination span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+}

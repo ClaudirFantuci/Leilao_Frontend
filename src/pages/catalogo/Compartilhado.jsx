@@ -79,6 +79,7 @@ export function Esqueleto({ quantidade = 6 }) {
   );
 }
 export function Paginador({ pagina, total, alterar }) {
+  if (total <= 1 && pagina === 0) return null;
   return (
     <nav className="pagination" aria-label="Paginação">
       <button className="btn btn-secondary" disabled={pagina === 0} onClick={() => alterar(pagina - 1)}>
