@@ -29,3 +29,9 @@
 @media(max-width:600px) {
  .site-header nav a:last-child:nth-child(odd) { grid-column:1/-1 }
 }
+
+.acesso-visitante {display:flex;gap:8px;margin-left:auto}
+@media(max-width:540px) {
+ .site-header .header-inner {column-gap:8px;padding-inline:12px}
+ .acesso-visitante .btn {padding:10px 9px;font-size:.82rem;min-height:44px}
+}

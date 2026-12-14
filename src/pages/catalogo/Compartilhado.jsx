@@ -38,7 +38,10 @@ export function CabecalhoPublico() {
     {gestor && <NavLink to="/painel">Meu painel</NavLink>}
     {usuario && <NavLink to="/conta">Minha conta</NavLink>}
    </nav>
-   {!carregando && !token && <Link className="btn btn-primary" to="/login">Entrar</Link>}
+   {!carregando && !token && <div className="acesso-visitante">
+    <Link className="btn btn-secondary" to="/login">Entrar</Link>
+    <Link className="btn btn-primary" to="/register">Criar conta</Link>
+   </div>}
    {token && pathname !== '/conta' && <div className="header-actions">
     <button type="button" className="btn btn-secondary" disabled={saindo} onClick={sair}>
      {saindo ? 'Saindo…' : 'Sair'}
