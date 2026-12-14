@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Marca } from '../../components/header/Header';
 import { useSessao } from '../../hooks/useSessao';
 import autenticacao from '../../services/autenticacaoService';
@@ -7,7 +7,9 @@ import { limparSessao } from '../../services/sessao';
 import './Catalogo.css';
 
 export function CabecalhoPublico() {
- const { carregando, token } = useSessao();
+ const { carregando, token, usuario } = useSessao();
+ const comprador = usuario?.perfis.some(p=>['COMPRADOR','ADMIN'].includes(p));
+ const gestor = usuario?.perfis.some(p=>['VENDEDOR','ADMIN'].includes(p));
  const { pathname } = useLocation();
  const navigate = useNavigate();
  const [saindo, setSaindo] = useState(false);
@@ -29,7 +31,12 @@ export function CabecalhoPublico() {
    <Marca/>
    <nav aria-label="Navegação principal">
     <Link to="/">Explorar carros</Link>
-    <Link to="/painel">Meu painel</Link>
+    {comprador && <>
+     <NavLink end to="/comprador">Meus lances</NavLink>
+     <NavLink to="/comprador/ganhos">Leilões que ganhei</NavLink>
+    </>}
+    {gestor && <NavLink to="/painel">Meu painel</NavLink>}
+    {usuario && <NavLink to="/conta">Minha conta</NavLink>}
    </nav>
    {!carregando && !token && <Link className="btn btn-primary" to="/login">Entrar</Link>}
    {token && pathname !== '/conta' && <div className="header-actions">

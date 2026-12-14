@@ -1,3 +1,4 @@
+import Comprador from './pages/painel/Comprador';
 import Painel from './pages/painel/Painel';
 import Conta from './pages/painel/Conta';
 import Vendedor from './pages/catalogo/Vendedor';
@@ -22,6 +23,8 @@ export default function App() {
         <Route path="/recover" element={<Recover />} />
         <Route path="/reset" element={<Reset />} />
         <Route element={<RotaPrivadaLayout />}>
+            <Route path="/comprador" element={<Comprador />} />
+            <Route path="/comprador/ganhos" element={<Comprador ganhos />} />
             <Route path="/painel" element={<Navigate to="/painel/leiloes" replace />} /><Route path="/painel/:tipo" element={<Painel />} /><Route path="/conta" element={<Conta />} />
             <Route path="/categorias" element={<Navigate to="/painel/categorias" replace />} />
             <Route path="/senha" element={<FormConta acao="senha" />} />

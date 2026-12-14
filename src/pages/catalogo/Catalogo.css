@@ -4,3 +4,28 @@
 @media(max-width:600px){.catalog-container{padding:20px 16px 0}.catalog-hero{padding:32px 24px}.hero-symbol{display:none}.catalog-filters{padding:18px;grid-template-columns:1fr}.catalog-heading{align-items:start;flex-direction:column}.catalog-grid{grid-template-columns:1fr}.pagination{gap:10px}.pagination .btn{padding:10px}.detail-section,.detail-info{padding:22px}.bid-list li{flex-direction:column;gap:4px}.site-header .header-inner{flex-wrap:wrap}}
 @media(prefers-reduced-motion:no-preference){.auction-skeleton{animation:pulse 1.4s infinite alternate}@keyframes pulse{to{opacity:.45}}.auction-card{transition:box-shadow .2s,transform .2s}.auction-card:hover{box-shadow:0 12px 26px #164c3f10;transform:translateY(-3px)}}
 .live-status{display:block;font-size:.8rem;color:var(--muted);margin-top:-12px;margin-bottom:20px}.live-online{color:#286a4d}.bid-form{display:grid;gap:12px}.bid-form small{font-size:.8rem;color:var(--muted)}.bid-form .field-error{color:var(--red)}.bid-form .notice{margin:0}.manage-images{margin-top:14px}.imagem-indisponivel{display:grid;place-items:center;min-height:80px;color:var(--muted);font-size:.85rem;text-align:center;padding:16px}.image-inputs{display:grid;grid-template-columns:1fr 1fr;gap:24px}.image-inputs form{padding:20px;border:1px solid var(--line);border-radius:12px;display:grid;gap:14px;align-content:start}.image-inputs small{color:var(--muted);font-size:.8rem}.image-inputs .btn{justify-self:start}.image-manager .imagem-indisponivel{aspect-ratio:4/3;background:#edf1ee;border-radius:10px}.gallery-thumbs .imagem-indisponivel{width:85px;height:60px;padding:4px;font-size:.65rem;min-height:60px}@media(max-width:650px){.image-inputs{grid-template-columns:1fr}}
+
+.busca-comprador { display:flex; gap:12px; align-items:end; margin-bottom:24px; flex-wrap:wrap }
+.busca-comprador label { flex:1 1 240px; display:grid; gap:8px }
+.site-header .header-inner { gap:24px; flex-wrap:wrap }
+.site-header nav { flex-wrap:wrap; gap:12px 22px; align-self:center }
+.site-header nav a.active::after { display:none }
+.site-header nav a.active { text-decoration:underline; text-underline-offset:6px }
+.site-header nav a { display:flex; align-items:center; min-height:44px }
+@media(max-width:1000px) {
+ .site-header nav { width:100%; order:3; gap:0 18px }
+ .site-header .header-inner { row-gap:6px }
+}
+@media(max-width:600px) {
+ .site-header nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 8px }
+ .site-header nav a { background:#f1f5f2; color:var(--green); justify-content:center; text-align:center; padding:6px; border-radius:10px; font-size:.82rem }
+ .site-header nav a.active { background:var(--green); color:white; text-decoration:none }
+ .busca-comprador .btn { width:100% }
+}
+
+.resultado-leilao .detail-price { display:block; margin:8px 0 16px }
+.resultado-leilao .notice { overflow-wrap:anywhere }
+
+@media(max-width:600px) {
+ .site-header nav a:last-child:nth-child(odd) { grid-column:1/-1 }
+}
