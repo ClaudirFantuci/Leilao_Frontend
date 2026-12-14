@@ -21,3 +21,11 @@
  .acoes-leilao .btn:last-child:nth-child(odd) { grid-column:1/-1 }
  .acoes-leilao .btn { font-size:.84rem; min-width:0 }
 }
+
+.gestao-leilao .admin-nav {margin-bottom:20px}
+.gestao-leilao {overflow-wrap:anywhere}
+.gestao-leilao .bid-list li {flex-wrap:wrap;gap:12px}
+.gestao-valores {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
+.gestao-valores>div {display:grid;gap:6px;border-radius:12px;padding:16px;background:#eef5ef;color:var(--green)}
+.gestao-valores strong {font-size:1.3rem}
+@media(max-width:600px){.gestao-leilao .admin-nav{display:grid;grid-template-columns:1fr 1fr}.gestao-leilao .admin-nav .btn{padding:10px 4px}}

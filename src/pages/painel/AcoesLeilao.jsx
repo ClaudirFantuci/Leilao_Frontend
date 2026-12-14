@@ -27,7 +27,8 @@ export default function AcoesLeilao({ item, ocupado, mudar, editar, imagens, exc
         {aberto && <button className="btn btn-primary" disabled={ocupado} onClick={() => mudar(item,'encerrar')}>Encerrar leilão</button>}
         {encerrado && <Link className="btn btn-primary" to={'/leiloes/'+item.id}>Ver resultado</Link>}
         {(analise || aberto) && <button className="btn btn-danger" disabled={ocupado} onClick={() => mudar(item,'cancelar')}>Cancelar leilão</button>}
-        {detalhes && <button className="btn btn-secondary" onClick={() => detalhes(item)}>Detalhes</button>}
+        {detalhes && <button className="btn btn-secondary" onClick={() => detalhes(item)}>Gerenciar</button>}
+        {detalhes && <button className="btn btn-secondary" onClick={()=>detalhes({...item,aba:'Lances'})}>Lances</button>}
         {(analise || aberto) && <>
             <button className="btn btn-secondary" disabled={ocupado} onClick={() => imagens(item)}>Imagens</button>
             <button className="btn btn-secondary" disabled={ocupado} onClick={() => editar(item)}>Editar</button>
