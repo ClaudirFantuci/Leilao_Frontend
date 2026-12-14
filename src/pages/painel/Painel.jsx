@@ -16,7 +16,6 @@ const configs = {
   leiloes: { titulo: 'Meus leilões', url: '/painel/leiloes', sort: 'id,desc' },
   categorias: { titulo: 'Categorias', url: '/painel/categorias', sort: 'nome,asc' },
   pessoas: { titulo: 'Pessoas', url: '/pessoas', sort: 'nome,asc' },
-  perfis: { titulo: 'Perfis', url: '/perfis', sort: 'tipo,asc' },
 };
 export default function Painel() {
   const usuario = useOutletContext(),
@@ -188,6 +187,7 @@ export default function Painel() {
         .then((r) => setCategorias(r.data.content))
         .catch((e) => setErro(erroApi(e)));
   }, [tipo]);
+  if (tipo === 'perfis' && admin) return <Navigate to="/painel/pessoas" replace />;
   if (!config) return <Navigate to="/painel/leiloes" replace />;
   if (tipo === 'leiloes' && !permitido && usuario.perfis.includes('COMPRADOR'))
     return <Navigate to="/comprador" replace />;

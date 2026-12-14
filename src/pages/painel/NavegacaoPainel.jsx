@@ -7,7 +7,6 @@ export default function NavegacaoPainel({ admin, vendedor }) {
         <>
           <NavLink to="/painel/categorias">Categorias</NavLink>
           <NavLink to="/painel/pessoas">Pessoas</NavLink>
-          <NavLink to="/painel/perfis">Perfis</NavLink>
         </>
       )}
       <NavLink to="/conta">Minha conta</NavLink>
