@@ -1,12 +1,7 @@
-import React from "react";
+import React from 'react';
 
-const PadraoLayout = ({children}) =>{
-    return(
-        <>
-            {children}
-
-        </>
-    )
-}
+const PadraoLayout = ({ children }) => {
+  return <>{children}</>;
+};
 
 export default PadraoLayout;

@@ -1,5 +1,5 @@
 import FormConta from '../../components/FormConta';
 
 export default function Register() {
-    return <FormConta acao="cadastro" />;
+  return <FormConta acao="cadastro" />;
 }

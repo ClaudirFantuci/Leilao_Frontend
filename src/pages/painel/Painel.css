@@ -1,31 +1,248 @@
-.admin-nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:#e8eee9;border-radius:12px}.admin-nav a{padding:11px 18px;border-radius:8px;text-decoration:none;font-size:.9rem}.admin-nav a.active{background:white;box-shadow:0 2px 5px #164c3f0b;font-weight:700}.admin-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px;background:white;padding:24px;border:1px solid var(--line);border-radius:16px}.admin-list{list-style:none;padding:0;display:grid;gap:16px}.admin-list>li{background:white;padding:24px;border:1px solid var(--line);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:24px}.admin-list h3{margin:0 0 8px}.admin-list p{margin:0;font-size:.85rem}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-form{padding:28px;background:white;border:1px solid var(--line);border-radius:18px;margin-bottom:30px}.admin-form fieldset{border:0;margin:0;padding:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid .wide{grid-column:1/-1}.field-error{color:var(--red);font-weight:400;min-height:15px}.admin-form input[aria-invalid=true],.admin-form select[aria-invalid=true]{border-color:var(--red)}.admin-form form>.btn{margin:16px 0}.image-manager{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}.image-manager li{display:grid;gap:8px}.image-manager img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.role-list{list-style:none;padding:0;max-width:500px}.role-list li{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
-@media(max-width:1000px){.admin-list>li{align-items:start;flex-direction:column}.admin-filters{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.form-grid,.admin-filters{grid-template-columns:1fr}.admin-form{padding:20px}.image-manager{grid-template-columns:1fr 1fr}.admin-actions .btn{padding:10px}.admin-nav a{padding:10px}}
-
-.resumo-gestao h3 { margin:10px 0 6px; overflow-wrap:anywhere }
-.resumo-gestao p { margin:4px 0; font-size:.9rem }
-.resumo-gestao .status-chip[data-status=EM_ANALISE] { background:#fff2d4; color:#73510d }
-.resumo-gestao .status-chip[data-status=CANCELADO] { background:#feecec; color:#942b2b }
-.resumo-gestao .status-chip[data-status=ENCERRADO] { background:#e8eeed; color:#425850 }
-.acoes-leilao { display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:flex-end; max-width:490px }
-.acoes-leilao .btn { min-height:44px; padding:10px 14px }
-@media(max-width:900px){
- .admin-list .linha-leilao { flex-direction:column; align-items:stretch }
- .acoes-leilao { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); width:100%; max-width:none }
- .acoes-leilao .btn { padding:10px 6px; white-space:normal }
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  background: #e8eee9;
+  border-radius: 12px;
+}
+.admin-nav a {
+  padding: 11px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.admin-nav a.active {
+  background: white;
+  box-shadow: 0 2px 5px #164c3f0b;
+  font-weight: 700;
+}
+.admin-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+  background: white;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.admin-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.admin-list > li {
+  background: white;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.admin-list h3 {
+  margin: 0 0 8px;
+}
+.admin-list p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.admin-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.admin-form {
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin-bottom: 30px;
+}
+.admin-form fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-grid .wide {
+  grid-column: 1/-1;
+}
+.field-error {
+  color: var(--red);
+  font-weight: 400;
+  min-height: 15px;
+}
+.admin-form input[aria-invalid='true'],
+.admin-form select[aria-invalid='true'] {
+  border-color: var(--red);
+}
+.admin-form form > .btn {
+  margin: 16px 0;
+}
+.image-manager {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.image-manager li {
+  display: grid;
+  gap: 8px;
+}
+.image-manager img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.role-list {
+  list-style: none;
+  padding: 0;
+  max-width: 500px;
+}
+.role-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 1000px) {
+  .admin-list > li {
+    align-items: start;
+    flex-direction: column;
+  }
+  .admin-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .form-grid,
+  .admin-filters {
+    grid-template-columns: 1fr;
+  }
+  .admin-form {
+    padding: 20px;
+  }
+  .image-manager {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin-actions .btn {
+    padding: 10px;
+  }
+  .admin-nav a {
+    padding: 10px;
+  }
 }
 
-@media(max-width:600px) {
- .admin-list .linha-leilao { padding:16px; gap:16px }
- .acoes-leilao { grid-template-columns:repeat(2,minmax(0,1fr)) }
- .acoes-leilao .btn:last-child:nth-child(odd) { grid-column:1/-1 }
- .acoes-leilao .btn { font-size:.84rem; min-width:0 }
+.resumo-gestao h3 {
+  margin: 10px 0 6px;
+  overflow-wrap: anywhere;
+}
+.resumo-gestao p {
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+.resumo-gestao .status-chip[data-status='EM_ANALISE'] {
+  background: #fff2d4;
+  color: #73510d;
+}
+.resumo-gestao .status-chip[data-status='CANCELADO'] {
+  background: #feecec;
+  color: #942b2b;
+}
+.resumo-gestao .status-chip[data-status='ENCERRADO'] {
+  background: #e8eeed;
+  color: #425850;
+}
+.acoes-leilao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  max-width: 490px;
+}
+.acoes-leilao .btn {
+  min-height: 44px;
+  padding: 10px 14px;
+}
+@media (max-width: 900px) {
+  .admin-list .linha-leilao {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .acoes-leilao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    width: 100%;
+    max-width: none;
+  }
+  .acoes-leilao .btn {
+    padding: 10px 6px;
+    white-space: normal;
+  }
 }
 
-.gestao-leilao .admin-nav {margin-bottom:20px}
-.gestao-leilao {overflow-wrap:anywhere}
-.gestao-leilao .bid-list li {flex-wrap:wrap;gap:12px}
-.gestao-valores {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px}
-.gestao-valores>div {display:grid;gap:6px;border-radius:12px;padding:16px;background:#eef5ef;color:var(--green)}
-.gestao-valores strong {font-size:1.3rem}
-@media(max-width:600px){.gestao-leilao .admin-nav{display:grid;grid-template-columns:1fr 1fr}.gestao-leilao .admin-nav .btn{padding:10px 4px}}
+@media (max-width: 600px) {
+  .admin-list .linha-leilao {
+    padding: 16px;
+    gap: 16px;
+  }
+  .acoes-leilao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .acoes-leilao .btn:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .acoes-leilao .btn {
+    font-size: 0.84rem;
+    min-width: 0;
+  }
+}
+
+.gestao-leilao .admin-nav {
+  margin-bottom: 20px;
+}
+.gestao-leilao {
+  overflow-wrap: anywhere;
+}
+.gestao-leilao .bid-list li {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gestao-valores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 14px;
+}
+.gestao-valores > div {
+  display: grid;
+  gap: 6px;
+  border-radius: 12px;
+  padding: 16px;
+  background: #eef5ef;
+  color: var(--green);
+}
+.gestao-valores strong {
+  font-size: 1.3rem;
+}
+@media (max-width: 600px) {
+  .gestao-leilao .admin-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .gestao-leilao .admin-nav .btn {
+    padding: 10px 4px;
+  }
+}
